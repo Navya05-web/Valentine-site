@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background: #f7d9df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+  }
+
+
+  .container {
+    background: #ffdce3;
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+  }
+
+
+  h1 {
+    color: #c0392b;
+    margin-bottom: 20px;
+  }
+
+
+  .cat {
+    font-size: 80px;
+    margin-bottom: 20px;
+  }
+
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+
+  button {
+    border: none;
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+
+  #yesBtn {
+    background: #2ecc71;
+    color: white;
+  }
+
+
+  #noBtn {
+    background: #e74c3c;
+    color: white;
+  }
+
+
+  .message {
+    margin-top: 15px;
+    color: #8e2b2b;
+    font-weight: bold;
+    min-height: 24px;
+  }
+
+
+  .fullscreen-yes {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    font-size: 40px !important;
+    border-radius: 0 !important;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="container">
+  <h1>Will you be my Valentine?</h1>
+  <div class="cat">🐱</div>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  <div class="message" id="message"></div>
+</div>
+
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const message = document.getElementById("message");
+
+
+  let noCount = 0;
+
+
+  const cheekyLines = [
+    "Are you sure? 🥺",
+    "Think again... I’m cute 😼",
+    "No really? That hurts 💔",
+    "You’re breaking my heart 😭",
+    "Okay fine… you leave me no choice 😤"
+  ];
+
+
+  noBtn.addEventListener("click", () => {
+    if (noCount < 5) {
+      message.textContent = cheekyLines[noCount];
+      noCount++;
+
+
+      // Grow YES button
+      const scale = 1 + noCount * 0.4;
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+
+    if (noCount === 5) {
+      yesBtn.classList.add("fullscreen-yes");
+      noBtn.style.display = "none";
+      message.textContent = "You tried to resist… but destiny says YES 💖";
+    }
+  });
+
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:100vh;
+        background:#ffccd5;
+        font-family:Comic Sans MS, cursive;
+        text-align:center;
+        flex-direction:column;
+      ">
+        <h1 style="color:#c0392b;">YAYYY! 💖</h1>
+        <div style="font-size:100px;">🐱❤️</div>
+        <h2 style="color:#8e2b2b;">You are mine now 😌</h2>
+      </div>
+    `;
+  });
+</script>
+
+
+</body>
+</html>
